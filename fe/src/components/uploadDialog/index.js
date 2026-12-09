@@ -55,8 +55,7 @@ const createUploadDialog = (parent, base) => {
     } else if (fileList.length > 1) {
       filesContent.value = `Choosed ${fileList.length} files.`
     }
-    requestUploadFiles(base, fileList, updateProgress).then(reloadPage).catch(console.error)
-    return true
+    return requestUploadFiles(base, fileList, updateProgress).then(reloadPage).catch(console.error)
   }
 
   // 输入 url 从远端下载
@@ -139,8 +138,14 @@ const createUploadDialog = (parent, base) => {
   textTitle.addEventListener('keypress', keyCheck)
   textContent.addEventListener('keypress', keyCheck)
   filesButton.onclick = async () => {
-    const files = await chooseFile(true)
-    if (uploadFilesThenReload(files)) document.removeEventListener('click', removeSelf)
+    const { files, input } = await chooseFile(true)
+    const uploadPromise = uploadFilesThenReload(files)
+    if (uploadPromise) {
+      document.removeEventListener('click', removeSelf)
+      uploadPromise.finally(() => input.remove())
+    } else {
+      input.remove()
+    }
   }
   urlButton.onclick = async () => {
     if (downloadUrlsThenReload()) document.removeEventListener('click', removeSelf)

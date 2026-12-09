@@ -37,21 +37,22 @@ const downloadFile = (url, filename) => {
   link.remove()
 }
 
-const chooseFile = async (multiple) => {
-  const input = createElement('input', { type: 'file', multiple })
-  return new Promise((resolve) => {
-    input.oncancel = () => {
-      input.remove()
-      resolve([])
-    }
-    input.onchange = () => {
-      const files = input.files
-      input.remove()
-      resolve(files)
-    }
-    input.click()
+/**
+ * @param { boolean } multiple
+ * @returns { Promise<{ files: File[], input: HTMLInputElement }> }
+ */
+const chooseFile = (multiple) => new Promise((resolve) => {
+  // https://stackoverflow.com/questions/47664777/javascript-file-input-onchange-not-working-ios-safari-only
+  const input = createElement('input', {
+    type: 'file',
+    style: 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;'
   })
-}
+  if (multiple) input.multiple = true
+  input.addEventListener('change', () => resolve({ files: Array.from(input.files), input }), { once: true })
+  input.addEventListener('cancel', () => resolve({ files: Array.from(input.files), input }), { once: true })
+  document.body.appendChild(input)
+  input.click()
+})
 
 const copyText = (text) => {
   if (window.navigator && window.isSecureContext) {
