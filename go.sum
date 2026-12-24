@@ -1,4 +1,4 @@
-github.com/whoisnian/glb v1.6.0 h1:aXVMNXAOAxIYCbipihDXLy1y2kGSjep9BNmdy5h15s0=
-github.com/whoisnian/glb v1.6.0/go.mod h1:rx61PYRrxZlVhy45veD2SJbsE/70ykTDVpMwa+cJt6Y=
-golang.org/x/sys v0.41.0 h1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=
-golang.org/x/sys v0.41.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
+github.com/whoisnian/glb v1.7.0 h1:9kWA9OHtQq/CnYqrNaOE8ry18rUewNVBD8YsaAdMIjg=
+github.com/whoisnian/glb v1.7.0/go.mod h1:ApQ4Usgo0/YO2zpCgXijfSb6TE8cI9nlF8/iLhowRss=
+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
